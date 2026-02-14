@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Matematiğin bilim dallarındaki önemi ve Ali Kuşçu'nun matematik alanındaki çalışmaları hakkında detaylı bilgi.">
+<meta name="keywords" content="Matematik, Bilim, Ali Kuşçu, Türk bilim insanları, Matematik tarihi">
+<meta name="author" content="Adın">
+<title>Matematik ve Ali Kuşçu | Hacker Tema</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: monospace;
+    background: black;
+    color: #00ff88;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.9);
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: #00ff88;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    text-shadow: 0 0 10px #00ff88;
+}
+
+.logo {
+    text-shadow: 0 0 10px #00ff88;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+h1 {
+    font-size: 36px;
+    text-shadow: 0 0 15px #00ff88;
+}
+
+h2 {
+    margin-top: 40px;
+}
+
+.card {
+    border: 1px solid #00ff88;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 0 15px #00ff88;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #00ff88;
+}
+
+#progressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: #00ff88;
+    width: 0%;
+    z-index: 9999;
+}
+
+@media(max-width:768px){
+    nav { flex-direction: column; }
+    section { padding: 60px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+<canvas id="matrix"></canvas>
+
+<nav>
+    <h2 class="logo">> MATEMATİK.exe</h2>
+    <div>
+        <a href="#home">Ana Sayfa</a>
+        <a href="#matematik">Matematiğin Önemi</a>
+        <a href="#alikuscu">Ali Kuşçu</a>
+    </div>
+</nav>
+
+<section id="home">
+    <h1>Matematik Evrenin Dilidir</h1>
+    <p id="terminal"></p>
+</section>
+
+<section id="matematik">
+    <h1>Matematiğin Bilim Dallarındaki Önemi</h1>
+
+    <h2>Matematik ve Fizik</h2>
+    <p>Fizik bilimi doğayı anlamak için matematiksel denklemler kullanır. Hareket, enerji ve kuvvet hesaplamaları matematik olmadan mümkün değildir.</p>
+
+    <h2>Matematik ve Mühendislik</h2>
+    <p>Köprüler, binalar ve makineler matematiksel analizlerle tasarlanır. Depreme dayanıklı yapılar matematik sayesinde mümkündür.</p>
+
+    <h2>Matematik ve Tıp</h2>
+    <p>İstatistik, ilaç dozları ve tıbbi cihazlar matematiksel sistemlerle çalışır.</p>
+
+    <h2>Matematik ve Bilgisayar Bilimi</h2>
+    <p>Algoritmalar, şifreleme sistemleri ve yapay zeka matematik temellidir.</p>
+</section>
+
+<section id="alikuscu">
+    <h1>Ali Kuşçu'nun Hayatı ve Matematik Çalışmaları</h1>
+
+    <div class="card">
+        <p><strong>Doğum:</strong> 1403</p>
+        <p><strong>Alan:</strong> Matematik & Astronomi</p>
+        <p><strong>Osmanlı'ya Davet Eden:</strong> Fatih Sultan Mehmet</p>
+    </div>
+
+    <h2>Eğitim Hayatı</h2>
+    <p>Semerkant'ta eğitim aldı ve Uluğ Bey'in yanında astronomi ve matematik çalışmaları yaptı.</p>
+
+    <h2>Matematik Alanındaki Çalışmaları</h2>
+    <p>Risale fi’l-Hisab adlı eseri medreselerde ders kitabı olarak okutuldu ve matematiğin bağımsız bir bilim olarak ele alınmasına katkı sağladı.</p>
+
+    <h2>Osmanlı'ya Katkıları</h2>
+    <p>Fatih Sultan Mehmet'in davetiyle İstanbul'a gelerek Ayasofya Medresesi'nde ders verdi ve Osmanlı bilim hayatını geliştirdi.</p>
+</section>
+
+<footer>
+© 2026 Matematik Bilim Sitesi | Hazırlayan: Adın
+</footer>
+
+<script>
+// Terminal Efekti
+const text = [
+"> Sistem başlatılıyor...",
+"> Matematik modülü aktif...",
+"> Ali Kuşçu verileri yüklendi...",
+"> Site hazır!"
+];
+let i=0,j=0;
+function type(){
+if(i<text.length){
+document.getElementById("terminal").innerHTML=text[i].substring(0,j++);
+if(j>text[i].length){i++;j=0;}
+setTimeout(type,50);
+}}
+type();
+
+// Scroll Progress
+window.onscroll = function() {
+let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+let scrolled = (winScroll / height) * 100;
+document.getElementById("progressBar").style.width = scrolled + "%";
+};
+
+// Matrix Effect
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+const letters = "01";
+const fontSize = 14;
+const columns = canvas.width/fontSize;
+const drops = [];
+for(let x=0;x<columns;x++) drops[x]=1;
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ff88";
+ctx.font=fontSize+"px monospace";
+for(let i=0;i<drops.length;i++){
+const text=letters.charAt(Math.floor(Math.random()*letters.length));
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+drops[i]++;
+}}
+setInterval(draw,35);
+</script>
+
+</body>
+</html>
